@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mech.gs – warsztat samochodowy Bierkowo</title>
+<meta name="description" content="mech.gs – warsztat samochodowy w Bierkowie. Mechanika, serwis olejowy, opony, diagnostyka komputerowa, klimatyzacja.">
+<!-- Projekt pokazowy z fikcyjnymi danymi – nie indeksujemy, żeby nie udawał prawdziwej firmy w wyszukiwarce. -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="mech.gs – warsztat samochodowy Bierkowo">
+<meta property="og:description" content="Mechanika, serwis olejowy, opony, diagnostyka komputerowa i klimatyzacja. Projekt pokazowy strony warsztatu.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#141414">
+<link rel="preload" href="fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/warsztat.webp" as="image" type="image/webp">
+<style>
+/* Fonty hostowane lokalnie (SIL OFL 1.1, fonts/OFL.txt) – bez łączenia z Google Fonts */
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* VOICE: rzeczowy, pewny siebie lokalny warsztat – „zrobimy to porządnie".
+   IDEA: hala warsztatowa – grafitowe ściany, betonowa posadzka, czerwone szafki narzędziowe, tabliczki i taśma ostrzegawcza.
+   PICTURE: zdjęcie hali z logo na ścianie jako pełnoekranowe tło nagłówka; zdjęcia z folderu przy usługach.
+   COLOUR and TYPE: grafit #141414, beton #e8e6e2, czerwień logo #E30613; Barlow Condensed (nagłówki, jak napisy na szafkach) + Barlow.
+   LAYOUT: pasy na całą szerokość, naprzemiennie ciemne i betonowe, zawartość do 1364px. */
+:root{--red:#E30613;--red-d:#b8040f;--g9:#0f0f10;--g8:#161617;--g7:#1f1f21;--g6:#2a2a2d;--g4:#6b6b70;--con:#e8e6e2;--con2:#d9d6d0;--ink:#151515;--mute:#5b5b5f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:83.6px}
+body{margin:0;background:var(--g8);color:#f2f2f2;font:17.6px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(37.4px,4.4vw,55px)}h3{font-size:26.4px}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1364px;margin:0 auto}
+.band{padding:clamp(61.6px,7vw,114.4px) max(5vw,19.8px)}
+.btn{display:inline-flex;align-items:center;gap:11px;min-height:52.8px;padding:0 24.2px;border-radius:4.4px;font:600 18.7px/1 Barlow,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-line{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}.btn-line:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3.3px solid var(--red);outline-offset:2px}
+.ico{width:26.4px;height:26.4px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stripe{height:11px;background:repeating-linear-gradient(-45deg,var(--red) 0 17.6px,var(--g9) 17.6px 35.2px)}
+.lead{font-size:19.8px;max-width:62ch}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:var(--red);color:#fff;padding:11px 17.6px;border-radius:4.4px;font-weight:600;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-oil" viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M19.1 6 4.9 18M9 3.5 12 6l3-2.5M9 20.5 12 18l3 2.5"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-sus" viewBox="0 0 24 24"><path d="M12 2v3M12 19v3M8 5h8M8 19h8M9 8l6 2-6 2 6 2-6 2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<!-- NAGŁÓWEK -->
+<style>
+.top{position:sticky;top:0;z-index:50;background:rgba(15,15,16,.92);backdrop-filter:blur(11px);border-bottom:1px solid rgba(255,255,255,.07)}
+.top .wrap{display:flex;align-items:center;gap:26.4px;height:74.8px;padding:0 max(5vw,19.8px);max-width:none}
+.logo img{height:33px;width:auto}
+.nav{display:flex;gap:4.4px;margin-left:auto}
+.nav a{padding:11px 13.2px;text-decoration:none;font-weight:500;color:#cfcfd2;border-radius:4.4px;transition:color .2s}
+.nav a:hover{color:#fff}
+.top .btn{min-height:46.2px;padding:0 17.6px;font-size:17.6px}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;width:48.4px;height:48.4px;cursor:pointer}
+.burger .ico{width:30.8px;height:30.8px}
+@media(max-width:980px){.nav{display:none;position:absolute;top:74.8px;left:0;right:0;flex-direction:column;background:var(--g9);padding:8.8px max(5vw,19.8px) 19.8px;border-bottom:3.3px solid var(--red)}.nav.open{display:flex}.nav a{padding:15.4px 4.4px;border-bottom:1px solid var(--g6)}.burger{display:inline-grid;place-items:center}.top .btn{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#start" aria-label="mech.gs – strona główna"><img src="img/mech-gs-logo-white.svg" alt="mech.gs" width="152" height="30"></a>
+    <nav class="nav" id="nav">
+      <a href="#uslugi">Usługi</a>
+      <a href="#o-nas">O nas</a>
+      <a href="#cennik">Cennik</a>
+      <a href="#jak">Jak działamy</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn btn-red" href="#kontakt">Umów wizytę</a>
+    <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="tresc">
+<!-- HERO -->
+<style>
+.hero{background:var(--g9);position:relative}
+.hero-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:min(78vh,770px)}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(52.8px,6vw,105.6px) clamp(30.8px,4vw,70.4px) clamp(52.8px,6vw,105.6px) max(5vw,19.8px);position:relative;z-index:1}
+.hero h1{font-size:clamp(50.6px,6vw,92.4px);font-weight:800;letter-spacing:-.5px;max-width:11ch}
+.hero h1 span{color:var(--red)}
+.hero .lead{color:#d6d6d9;margin:24.2px 0 35.2px;max-width:46ch}
+.cta{display:flex;flex-wrap:wrap;gap:13.2px}
+.hero-ph{position:relative;overflow:hidden}
+.hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 40%;animation:zoom 14s ease-out both}
+.hero-ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--g9) 0%,rgba(15,15,16,0) 22%),linear-gradient(0deg,rgba(15,15,16,.55) 0%,rgba(15,15,16,0) 30%)}
+.hero-ph::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6.6px;z-index:2;background:var(--red)}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--g8);border-top:3.3px solid var(--red)}
+.fact{display:flex;gap:15.4px;align-items:flex-start;padding:24.2px max(2vw,19.8px);border-right:1px solid var(--g6);justify-content:center}
+.fact:last-child{border-right:0}
+.fact .ico{color:var(--red);width:30.8px;height:30.8px;margin-top:2px}
+.fact b{display:block;font:700 22px/1.2 "Barlow Condensed",sans-serif}
+.fact span{color:#a9a9ae;font-size:16.5px}
+@media(max-width:900px){.hero-in{grid-template-columns:1fr;min-height:0}.hero-ph{order:-1;aspect-ratio:16/10}.hero-ph img{object-position:66% 40%}.hero-ph::before{background:linear-gradient(0deg,var(--g9) 0%,rgba(15,15,16,0) 35%)}.hero-ph::after{width:auto;height:6.6px;top:auto;right:0;bottom:0}.hero-txt{padding-top:39.6px}}
+@media(max-width:760px){.facts{grid-template-columns:1fr}.fact{border-right:0;border-bottom:1px solid var(--g6);justify-content:flex-start}}
+</style>
+<section class="hero" id="start">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <h1>Twoje auto w dobrych <span>rękach.</span></h1>
+      <p class="lead">Niezależny warsztat samochodowy w Bierkowie pod Słupskiem. Mechanika, serwis olejowy, opony i diagnostyka – szybko, uczciwie i z gwarancją na wykonaną pracę.</p>
+      <div class="cta">
+        <a class="btn btn-red" href="#kontakt">Umów wizytę</a>
+        <a class="btn btn-line" href="tel:+48512345678"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>512 345 678</a>
+      </div>
+    </div>
+    <div class="hero-ph"><img src="img/warsztat.webp" alt="Hala warsztatu mech.gs z logo na ścianie" width="1344" height="756" fetchpriority="high"></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div><b>Pn–Pt 8:00–17:00</b><span>Sobota 8:00–13:00</span></div></div>
+    <div class="fact"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div><b>ul. Słupska 12, Bierkowo</b><span>5 minut od obwodnicy Słupska</span></div></div>
+    <div class="fact"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><div><b>12 miesięcy gwarancji</b><span>na robociznę i montowane części</span></div></div>
+  </div>
+</section>
+<div class="stripe" aria-hidden="true"></div>
+
+<!-- USŁUGI -->
+<style>
+.svc{background:var(--con);color:var(--ink)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:17.6px 44px;margin-bottom:44px}
+.head p{color:var(--mute);max-width:52ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17.6px}
+.card{background:#fff;border-radius:6.6px;padding:28.6px 24.2px 26.4px;box-shadow:0 1px 0 var(--con2),0 11px 26.4px -18px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--con2),0 19.8px 33px -18px rgba(0,0,0,.45)}
+.card .badge{width:57.2px;height:57.2px;border-radius:50%;display:grid;place-items:center;background:var(--g8);color:#fff;margin-bottom:19.8px}
+.card:hover .badge{background:var(--red)}
+.card .badge .ico{width:28.6px;height:28.6px}
+.card h3{font-size:25.3px;margin-bottom:8.8px}
+.card p{margin:0;color:var(--mute);font-size:17.1px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="band svc" id="uslugi">
+  <div class="wrap">
+    <div class="head">
+      <h2>Co robimy</h2>
+      <p>Obsługujemy samochody osobowe i dostawcze wszystkich marek – od rutynowego przeglądu po poważniejsze naprawy.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg></div><h3>Mechanika ogólna</h3><p>Rozrząd, sprzęgło, układ wydechowy i chłodzenia. Naprawy silników benzynowych i diesla.</p></article>
+      <article class="card"><div class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-oil"/></svg></div><h3>Serwis olejowy</h3><p>Wymiana oleju i wszystkich filtrów według zaleceń producenta.</p></article>
+      <article class="card"><div class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-tire"/></svg></div><h3>Opony i felgi</h3><p>Wymiana sezonowa, wyważanie, naprawa przebić i przechowalnia.</p></article>
+      <article class="card"><div class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scan"/></svg></div><h3>Diagnostyka komputerowa</h3><p>Odczyt i kasowanie błędów, kodowanie, analiza parametrów na żywo.</p></article>
+      <article class="card"><div class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-brake"/></svg></div><h3>Hamulce</h3><p>Klocki, tarcze, płyn hamulcowy i przewody. Test skuteczności hamowania.</p></article>
+      <article class="card"><div class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-sus"/></svg></div><h3>Zawieszenie</h3><p>Amortyzatory, wahacze, łączniki i tuleje. Ustawienie geometrii kół.</p></article>
+      <article class="card"><div class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-snow"/></svg></div><h3>Klimatyzacja</h3><p>Napełnianie, odgrzybianie ozonem, wymiana filtra kabinowego.</p></article>
+      <article class="card"><div class="badge"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></div><h3>Elektryka</h3><p>Akumulatory, alternatory, rozruszniki, oświetlenie i instalacja.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- WYRÓŻNIONE: OLEJ + OPONY -->
+<style>
+.feat{background:var(--con);color:var(--ink);padding-top:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17.6px}
+.tile{display:grid;grid-template-rows:auto 1fr;background:#fff;border-radius:6.6px;overflow:hidden;box-shadow:0 11px 26.4px -18px rgba(0,0,0,.35)}
+.tile figure{margin:0;background:#fff;aspect-ratio:3/2;overflow:hidden}
+.tile figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover figure img{transform:scale(1.04)}
+.tile .txt{padding:28.6px 30.8px 33px;border-top:4.4px solid var(--red);display:flex;flex-direction:column;gap:11px}
+.tile h3{font-size:33px}
+.tile p{margin:0;color:var(--mute)}
+.tile ul{list-style:none;padding:0;margin:6.6px 0 0;display:grid;gap:6.6px}
+.tile li{display:flex;gap:11px;align-items:center}
+.tile li .ico{color:var(--red);width:22px;height:22px}
+.tile .price{margin-top:auto;padding-top:15.4px;font:700 24.2px/1 "Barlow Condensed",sans-serif}
+.tile .price small{font:500 16.5px Barlow,sans-serif;color:var(--mute)}
+@media(max-width:820px){.pair{grid-template-columns:1fr}}
+</style>
+<section class="band feat">
+  <div class="wrap pair">
+    <article class="tile">
+      <figure><img src="img/olejfiltr.webp" alt="Olej silnikowy 5W-30 i filtr oleju" loading="lazy" decoding="async" width="1200" height="800"></figure>
+      <div class="txt">
+        <h3>Wymiana oleju i filtrów</h3>
+        <p>Dobieramy olej zgodnie z normą producenta Twojego auta. Przy okazji sprawdzamy płyny, oświetlenie i stan klocków – bez dopłaty.</p>
+        <ul>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Olej, filtr oleju, powietrza i kabinowy</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Kasowanie inspekcji serwisowej</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Zwykle gotowe w 45 minut</li>
+        </ul>
+        <div class="price">od 120 zł <small>robocizna, z kasowaniem inspekcji</small></div>
+      </div>
+    </article>
+    <article class="tile">
+      <figure><img src="img/oponyfelgi.webp" alt="Komplet opon z felgą aluminiową" loading="lazy" decoding="async" width="1200" height="800"></figure>
+      <div class="txt">
+        <h3>Opony i felgi</h3>
+        <p>Sezonowa wymiana, wyważanie, naprawa przebić i przechowalnia na 4 koła. Felgi stalowe i aluminiowe do 21 cali.</p>
+        <ul>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Wymiana z wyważeniem komputerowym</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Przechowalnia opon – sezon za 150 zł</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Kontrola i programowanie czujników TPMS</li>
+        </ul>
+        <div class="price">od 100 zł <small>komplet 4 kół, do 16 cali</small></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- O NAS -->
+<style>
+.about{background:var(--g8)}
+.ab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(35.2px,5vw,79.2px);align-items:center}
+.ph{position:relative}
+.ph img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:6.6px}
+.ph::after{content:"";position:absolute;left:-14px;bottom:-14px;width:46%;height:46%;border-left:6.6px solid var(--red);border-bottom:6.6px solid var(--red);border-radius:0 0 0 6.6px;z-index:-1}
+.ph{isolation:isolate}
+.about .lead{color:#c9c9cd;margin:22px 0 0}
+.about p.more{color:#a9a9ae;margin:15.4px 0 0}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13.2px;margin-top:35.2px}
+.num{background:var(--g7);border-radius:6.6px;padding:19.8px 19.8px 17.6px;border-bottom:3.3px solid var(--red)}
+.num b{display:block;font:800 clamp(37.4px,4vw,48.4px)/1 "Barlow Condensed",sans-serif}
+.num span{color:#a9a9ae;font-size:16px}
+@media(max-width:860px){.ab{grid-template-columns:1fr}}
+@media(max-width:440px){.nums{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="o-nas">
+  <div class="wrap ab">
+    <div class="ph"><img src="img/wymianaopon.webp" alt="Samochód na podnośniku w warsztacie mech.gs" loading="lazy" decoding="async" width="1344" height="756"></div>
+    <div>
+      <h2>Mały warsztat, duże doświadczenie</h2>
+      <p class="lead">mech.gs to rodzinny warsztat prowadzony przez mechaników z kilkunastoletnim stażem. Pracujemy na czterech stanowiskach z podnośnikami i nowoczesnym sprzętem diagnostycznym.</p>
+      <p class="more">Zanim cokolwiek naprawimy, dzwonimy z wyceną. Wymienione części oddajemy klientowi, a każdą usterkę tłumaczymy po ludzku – bez żargonu i niespodzianek na rachunku.</p>
+      <div class="nums">
+        <div class="num"><b>4</b><span>stanowiska z podnośnikami</span></div>
+        <div class="num"><b>15+</b><span>lat doświadczenia zespołu</span></div>
+        <div class="num"><b>12 mies.</b><span>gwarancji na usługi</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CENNIK -->
+<style>
+.price-band{background:var(--con);color:var(--ink)}
+.tbl{background:#fff;border-radius:6.6px;overflow:hidden;box-shadow:0 11px 26.4px -18px rgba(0,0,0,.35)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6.6px 26.4px;padding:17.6px 28.6px;border-bottom:1px solid #ecebe8;align-items:baseline}
+.row:last-child{border-bottom:0}
+.row:nth-child(even){background:#faf9f7}
+.row b{font-weight:600}
+.row small{display:block;color:var(--mute);font-size:16px}
+.row .p{font:700 23.1px/1 "Barlow Condensed",sans-serif;white-space:nowrap;text-align:right}
+.note{color:var(--mute);font-size:16px;margin:17.6px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:26.4px;align-items:start}
+.side{background:var(--g8);color:#f2f2f2;border-radius:6.6px;padding:30.8px;position:relative;overflow:hidden}
+.side::before{content:"";position:absolute;top:0;left:0;right:0;height:8.8px;background:repeating-linear-gradient(-45deg,var(--red) 0 13.2px,var(--g9) 13.2px 26.4px)}
+.side h3{font-size:30.8px;margin:8.8px 0 11px}
+.side p{color:#bdbdc1;margin:0 0 22px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+@media(max-width:460px){.row{padding:15.4px 17.6px}}
+</style>
+<section class="band price-band" id="cennik">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cennik orientacyjny</h2>
+      <p>Ceny robocizny brutto. Dokładną wycenę z częściami podajemy przed rozpoczęciem pracy.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <div class="tbl">
+          <div class="row"><div><b>Wymiana oleju z filtrem</b><small>robocizna, kasowanie inspekcji</small></div><div class="p">od 120 zł</div></div>
+          <div class="row"><div><b>Wymiana opon – komplet</b><small>felgi do 16", z wyważeniem</small></div><div class="p">od 100 zł</div></div>
+          <div class="row"><div><b>Diagnostyka komputerowa</b><small>odczyt błędów z opisem usterki</small></div><div class="p">80 zł</div></div>
+          <div class="row"><div><b>Wymiana klocków hamulcowych</b><small>jedna oś</small></div><div class="p">od 150 zł</div></div>
+          <div class="row"><div><b>Serwis klimatyzacji</b><small>napełnienie + odgrzybianie</small></div><div class="p">od 250 zł</div></div>
+          <div class="row"><div><b>Wymiana rozrządu</b><small>z pompą wody, zależnie od silnika</small></div><div class="p">od 600 zł</div></div>
+          <div class="row"><div><b>Ustawienie geometrii kół</b><small>z wydrukiem pomiaru</small></div><div class="p">150 zł</div></div>
+        </div>
+        <p class="note">Ceny przykładowe – strona jest projektem pokazowym.</p>
+      </div>
+      <aside class="side">
+        <h3>Nie wiesz, co stuka?</h3>
+        <p>Przyjedź na bezpłatne oględziny. Powiemy, co dolega autu i ile będzie kosztować naprawa – zanim cokolwiek odkręcimy.</p>
+        <a class="btn btn-red" href="#kontakt">Zarezerwuj termin</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- JAK DZIAŁAMY -->
+<style>
+.how{background:var(--g9)}.how .head p{color:#a9a9ae}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;margin-top:8.8px}
+.step{position:relative;padding:30.8px 26.4px 8.8px 0}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:50.6px;height:50.6px;border-radius:50%;background:var(--g7);border:2px solid var(--red);font:800 24.2px/1 "Barlow Condensed",sans-serif;margin-bottom:19.8px;position:relative;z-index:1}
+.step::after{content:"";position:absolute;top:56.1px;left:50.6px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--g6) 0 8.8px,transparent 8.8px 15.4px)}
+.step:last-child::after{display:none}
+.step h3{font-size:25.3px;margin-bottom:6.6px}
+.step p{color:#a9a9ae;margin:0;font-size:17.1px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:13.2px}.step::after{display:none}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band how" id="jak">
+  <div class="wrap">
+    <div class="head"><h2>Jak wygląda wizyta</h2><p>Prosto i bez niespodzianek – od telefonu do odbioru kluczyków.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Zgłoszenie</h3><p>Dzwonisz lub wypełniasz formularz. Oddzwaniamy w ciągu godziny w dni robocze.</p></div>
+      <div class="step"><h3>Diagnoza i wycena</h3><p>Sprawdzamy auto i przedstawiamy koszt naprawy. Bez Twojej zgody nic nie ruszamy.</p></div>
+      <div class="step"><h3>Naprawa</h3><p>Pracujemy na częściach dobrej jakości – oryginalnych lub zamiennikach, do wyboru.</p></div>
+      <div class="step"><h3>Odbiór</h3><p>Pokazujemy wymienione części, wystawiamy fakturę i potwierdzenie gwarancji.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<style>
+.contact{background:var(--g8)}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30.8px,4vw,61.6px)}
+.info{display:grid;gap:15.4px;margin:28.6px 0 26.4px}
+.info>a,.info>div{display:flex;gap:15.4px;align-items:flex-start;text-decoration:none}
+.info .ico{color:var(--red);margin-top:3.3px}
+.info b{display:block;font-weight:600}
+.info span{color:#a9a9ae}
+.hours{width:100%;border-collapse:collapse;font-size:17.1px;margin-bottom:26.4px}
+.hours td{padding:9.9px 0;border-bottom:1px solid var(--g6)}
+.hours td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.hours tr.today td{color:#fff}
+.hours tr.today td:first-child::after{content:"dziś";margin-left:8.8px;font-size:13.8px;background:var(--red);color:#fff;padding:2px 7.7px;border-radius:3.3px;vertical-align:2px}
+.map{position:relative;border-radius:6.6px;overflow:hidden;background:#232326;aspect-ratio:16/8}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map a{position:absolute;right:13.2px;bottom:13.2px;background:var(--g9);color:#fff;padding:9.9px 15.4px;border-radius:4.4px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid var(--g6)}
+.map a:hover{border-color:var(--red)}
+form{color-scheme:light;background:var(--con);color:var(--ink);border-radius:6.6px;padding:clamp(24.2px,3vw,39.6px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17.6px;align-content:start}
+form h3{grid-column:1/-1;font-size:33px}
+form .sub{grid-column:1/-1;margin:-8px 0 4.4px;color:var(--mute)}
+.f{display:grid;gap:6.6px}.f.full{grid-column:1/-1}
+.f label{font-weight:600;font-size:16.5px}
+.f input,.f select,.f textarea{font:17.6px Barlow,sans-serif;min-height:52.8px;padding:11px 15.4px;border:1.5px solid #c9c6bf;border-radius:4.4px;background:#fff;color:var(--ink);width:100%}
+.f textarea{min-height:121px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--red)}
+.f input[aria-invalid=true]{border-color:var(--red);background:#fff5f5}
+.err{color:var(--red-d);font-size:15.4px;min-height:0}
+.consent{grid-column:1/-1;display:flex;gap:11px;align-items:flex-start;font-size:16px;color:var(--mute)}
+.consent-err{grid-column:1/-1;margin-top:-10px}
+.consent input{width:22px;height:22px;margin-top:2px;accent-color:var(--red);flex:none}
+form .btn{grid-column:1/-1;justify-content:center;min-height:57.2px;font-size:19.8px}
+.ok{grid-column:1/-1;background:#fff;border-left:5.5px solid var(--red);padding:17.6px 19.8px;border-radius:4.4px}
+.ok:empty{display:none}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="kontakt">
+  <div class="wrap ct">
+    <div>
+      <h2>Kontakt i dojazd</h2>
+      <div class="info">
+        <a href="tel:+48512345678"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div><b>+48 512 345 678</b><span>Telefon i SMS</span></div></a>
+        <a href="mailto:kontakt@mech.gs"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><div><b>kontakt@mech.gs</b><span>Odpowiadamy w ciągu jednego dnia roboczego</span></div></a>
+        <div><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div><b>ul. Słupska 12, Bierkowo</b><span>76-200 Słupsk, woj. pomorskie</span></div></div>
+      </div>
+      <table class="hours" id="hours">
+        <tr data-d="1,2,3,4,5"><td>Poniedziałek – piątek</td><td>8:00 – 17:00</td></tr>
+        <tr data-d="6"><td>Sobota</td><td>8:00 – 13:00</td></tr>
+        <tr data-d="0"><td>Niedziela</td><td>nieczynne</td></tr>
+      </table>
+      <div class="map">
+        <svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Schematyczna mapa dojazdu do Bierkowa">
+          <rect width="640" height="320" fill="#232326"/>
+          <g fill="#2b2b2f"><rect x="30" y="30" width="120" height="80" rx="4"/><rect x="180" y="20" width="90" height="60" rx="4"/><rect x="420" y="40" width="160" height="70" rx="4"/><rect x="40" y="200" width="140" height="90" rx="4"/><rect x="460" y="210" width="150" height="80" rx="4"/><rect x="230" y="230" width="110" height="70" rx="4"/></g>
+          <path d="M-10 160 C120 150 220 175 330 165 S520 130 660 140" stroke="#3d3d42" stroke-width="22" fill="none"/>
+          <path d="M-10 160 C120 150 220 175 330 165 S520 130 660 140" stroke="#55555b" stroke-width="2" stroke-dasharray="14 12" fill="none"/>
+          <path d="M360 -10 C350 80 345 120 330 165 S300 260 310 330" stroke="#3d3d42" stroke-width="14" fill="none"/>
+          <text x="560" y="128" fill="#8a8a90" font-family="Barlow,sans-serif" font-size="15">→ Słupsk</text>
+          <text x="20" y="140" fill="#8a8a90" font-family="Barlow,sans-serif" font-size="15">Bierkowo</text>
+          <text x="372" y="40" fill="#8a8a90" font-family="Barlow,sans-serif" font-size="13">ul. Słupska</text>
+          <ellipse cx="338" cy="168" rx="18" ry="6" fill="#000" opacity=".4"/>
+          <path d="M338 166c-14-16-22-26-22-38a22 22 0 0 1 44 0c0 12-8 22-22 38z" fill="#E30613"/>
+          <circle cx="338" cy="128" r="8" fill="#fff"/>
+        </svg>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Bierkowo%2C+76-200+S%C5%82upsk" target="_blank" rel="noopener">Otwórz w Mapach Google</a>
+      </div>
+    </div>
+
+    <form id="form" novalidate>
+      <h3>Umów wizytę</h3>
+      <p class="sub">Zostaw dane – oddzwonimy i ustalimy dogodny termin.</p>
+      <div class="f"><label for="fName">Imię</label><input id="fName" name="name" autocomplete="given-name" required aria-describedby="eName"><span class="err" id="eName"></span></div>
+      <div class="f"><label for="fPhone">Telefon</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="ePhone"><span class="err" id="ePhone"></span></div>
+      <div class="f"><label for="fCar">Marka i model auta</label><input id="fCar" name="car" placeholder="np. Skoda Octavia 2017"></div>
+      <div class="f"><label for="fSvc">Usługa</label><select id="fSvc" name="service"><option>Przegląd / nie wiem, co dolega</option><option>Mechanika ogólna</option><option>Serwis olejowy</option><option>Opony i felgi</option><option>Diagnostyka komputerowa</option><option>Hamulce</option><option>Zawieszenie</option><option>Klimatyzacja</option><option>Elektryka</option></select></div>
+      <div class="f"><label for="fDate">Preferowany dzień</label><input id="fDate" name="date" type="date"></div>
+      <div class="f"><label for="fTime">Pora dnia</label><select id="fTime" name="time"><option>Dowolna</option><option>Rano (8–11)</option><option>Południe (11–14)</option><option>Popołudnie (14–17)</option></select></div>
+      <div class="f full"><label for="fMsg">Opis problemu</label><textarea id="fMsg" name="msg" placeholder="Co się dzieje z autem? Kiedy pojawia się usterka?"></textarea></div>
+      <label class="consent"><input type="checkbox" id="fOk" name="consent" required aria-describedby="eOk"><span>Zgadzam się na kontakt w sprawie wizyty. </span></label>
+      <span class="err consent-err" id="eOk"></span>
+      <button class="btn btn-red" type="submit">Wyślij zgłoszenie</button>
+      <div class="ok" id="ok" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- STOPKA -->
+<style>
+footer{background:var(--g9);color:#9a9a9f;font-size:16.5px}
+footer .wrap{padding:48.4px max(5vw,19.8px) 30.8px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:35.2px}
+footer img{height:30.8px;width:auto;margin-bottom:15.4px}
+footer h4{color:#fff;font:700 20.9px "Barlow Condensed",sans-serif;margin:0 0 11px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6.6px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{border-top:1px solid var(--g6);padding:19.8px max(5vw,19.8px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8.8px;font-size:15.4px;max-width:1364px;margin:0 auto}
+@media(max-width:720px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <img src="img/mech-gs-logo-white.svg" alt="mech.gs" width="142" height="28">
+      <p style="margin:0;max-width:40ch">Warsztat samochodowy w Bierkowie. Mechanika, serwis, opony i diagnostyka dla aut osobowych i dostawczych.</p>
+    </div>
+    <div>
+      <h4>Na skróty</h4>
+      <ul><li><a href="#uslugi">Usługi</a></li><li><a href="#cennik">Cennik</a></li><li><a href="#o-nas">O nas</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+    </div>
+    <div>
+      <h4>mech.gs sp. z o.o.</h4>
+      <ul><li>ul. Słupska 12, Bierkowo</li><li>76-200 Słupsk</li><li>NIP 839-000-00-00</li><li><a href="tel:+48512345678">+48 512 345 678</a></li></ul>
+    </div>
+  </div>
+  <div class="legal"><span>© <span id="yr">2026</span> mech.gs</span><span>Projekt pokazowy – warsztat, adres i dane kontaktowe są fikcyjne.</span></div>
+</footer>
+
+<script>
+{
+/* „dziś" w godzinach otwarcia + bieżący rok */
+const day=String(new Date().getDay());
+for(const tr of document.querySelectorAll('#hours tr[data-d]')){if(tr.dataset.d.split(',').includes(day))tr.classList.add('today')}
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* minimalna data wizyty = jutro */
+const t=new Date();t.setDate(t.getDate()+1);
+const pad=n=>String(n).padStart(2,'0');
+document.getElementById('fDate').min=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+
+/* menu mobilne */
+const nav=document.getElementById('nav'),bg=document.getElementById('burger');
+const setMenu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',String(o));bg.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu')};
+bg.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);bg.focus()}});
+document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!e.target.closest('.top'))setMenu(false)});
+matchMedia('(min-width:981px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
+
+/* formularz – strona pokazowa, nic nie jest wysyłane */
+const form=document.getElementById('form'),ok=document.getElementById('ok');
+const chk=(el,err,msg)=>{const bad=!!msg;el.setAttribute('aria-invalid',String(bad));document.getElementById(err).textContent=msg||'';return !bad};
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('fName'),p=document.getElementById('fPhone'),c=document.getElementById('fOk');
+  const digits=p.value.replace(/\D/g,'');
+  const a=chk(n,'eName',n.value.trim()?'':'Podaj imię.');
+  const b=chk(p,'ePhone',digits.length>=9?'':'Podaj numer telefonu (min. 9 cyfr).');
+  const d=chk(c,'eOk',c.checked?'':'Zaznacz zgodę.');
+  ok.textContent='';
+  if(!(a&&b&&d)){(a?b?c:p:n).focus();return}
+  const strong=document.createElement('b');strong.textContent='Dziękujemy, '+n.value.trim()+'!';
+  ok.append(strong,document.createElement('br'),'To strona pokazowa, więc zgłoszenie nie zostało nigdzie wysłane. W prawdziwym warsztacie oddzwonilibyśmy na numer '+p.value.trim()+'.');
+  form.reset();
+  for(const el of [n,p,c])el.removeAttribute('aria-invalid');
+});
+}
+</script>
+</body>
+</html>

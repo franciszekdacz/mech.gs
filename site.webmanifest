@@ -1,0 +1,15 @@
+{
+  "name": "mech.gs – warsztat samochodowy",
+  "short_name": "mech.gs",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#141414",
+  "theme_color": "#141414",
+  "icons": [
+    { "src": "img/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "img/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
